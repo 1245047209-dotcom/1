@@ -83,7 +83,8 @@ foreach ($name in $sentinels.Keys) {
 }
 $migrated = $shell.CreateShortcut($startupPath)
 $setting = Get-ItemPropertyValue -LiteralPath $approval -Name '电量托盘.lnk'
-if ($migrated.TargetPath -ne (Join-Path $baseline 'native/NexusBackend.exe') -or $migrated.Arguments -ne '--tray' -or $setting[0] -ne 3) {
+python -c 'import os,sys; raise SystemExit(0 if os.path.samefile(sys.argv[1], sys.argv[2]) else 1)' $migrated.TargetPath (Join-Path $baseline 'native/NexusBackend.exe')
+if ($LASTEXITCODE -ne 0 -or $migrated.Arguments -ne '--tray' -or $setting[0] -ne 3) {
     throw 'Upgrade did not preserve and retarget the disabled startup entry'
 }
 python (Join-Path $PSScriptRoot 'check_release.py') $baseline

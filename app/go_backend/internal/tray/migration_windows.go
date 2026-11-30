@@ -54,7 +54,16 @@ func readShortcut(path string) (string, string, error) {
 }
 
 func matchingPath(a, b string) bool {
-	return filepath.IsAbs(a) && filepath.IsAbs(b) && strings.EqualFold(filepath.Clean(a), filepath.Clean(b))
+	if !filepath.IsAbs(a) || !filepath.IsAbs(b) {
+		return false
+	}
+	if strings.EqualFold(filepath.Clean(a), filepath.Clean(b)) {
+		return true
+	}
+	// Windows may return a long form for a legacy 8.3 shortcut target.
+	left, leftErr := os.Stat(a)
+	right, rightErr := os.Stat(b)
+	return leftErr == nil && rightErr == nil && os.SameFile(left, right)
 }
 
 func migrateStartupLink(link, base, executable string) error {
