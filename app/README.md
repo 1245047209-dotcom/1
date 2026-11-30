@@ -1,18 +1,29 @@
-# Nexus 外设电量中心 · v74.0
+# Nexus 外设电量中心 · v74.1 Go 后端版
 
-## 运行
+程序由 Windows x64 Go 后端和 C# WPF 界面组成。主窗口、托盘、设备搜索与读取、设备列表和设置、续航记录、低电量提醒以及软件更新使用 Go 后端。
 
-Windows 10/11 x64。正式安装包自带 Python 3.12 与 Tkinter。完整源码 ZIP 需要 Python 3.12 x64（含 Tcl/Tk），无需第三方 Python 包。
+## 启动
 
-在完整源码目录运行：
+解压后双击 `launch_source.bat` 打开主窗口，双击「电量托盘.bat」启动托盘。`launch_fast.bat` 支持短时保留窗口进程，方便再次打开。压缩包已包含两个 Windows x64 可执行文件。
+
+设置和已添加设备沿用已有 JSON 格式。后端读取程序目录中的配置，设备、续航和更新状态按当前目录保存。便携版下载安装包后可手动运行安装程序。
+
+## 从源码构建
+
+使用 Windows 上的 Go 1.22 或更新版本，以及系统的 .NET Framework WPF 编译工具。
 
 ```powershell
-py -3.12 my_devices.py
-py -3.12 tray_app.py
-py -3.12 -m unittest discover -s tests
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build_go_backend.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\native\Build-Frontend.ps1
+Push-Location .\go_backend
+go test ./...
+Pop-Location
 ```
 
-也可使用附带的启动 BAT；若复制了现有便携版的 runtime 文件夹，会优先使用它。源码包不附个人设备列表，首次运行可通过“搜索设备”加入外设。
+## v74.1
+
+- 设备搜索与电量读取、托盘、续航统计、设置和软件更新改用 Go 后端。
+- 安装版可从开始菜单启动 Go 后端与 WPF 界面。覆盖安装保留设备列表、设置和耗电记录。
 
 ## v74.0
 

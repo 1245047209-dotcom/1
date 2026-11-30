@@ -1,9 +1,4 @@
 @echo off
-setlocal
-cd /d "%~dp0"
-if exist "%~dp0runtime\python.exe" (
-    "%~dp0runtime\python.exe" "%~dp0aula_f87_v2d.py"
-) else (
-    py -3.12 "%~dp0aula_f87_v2d.py"
-)
+start "" /wait "%~dp0native\NexusBackend.exe" --diagnose-v2d > "%~dp0F87ProV2D-diagnostic.json"
+if errorlevel 1 echo See nexus-backend.log and F87ProV2D-diagnostic.json.
 pause

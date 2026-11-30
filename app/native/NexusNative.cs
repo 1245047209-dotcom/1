@@ -965,10 +965,10 @@ internal sealed class NativeWindow
         double t = glassLevel;
         if (dark)
         {
-            window.Resources["ClientTintBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(156, 86, t), 0x17, 0x1C, 0x26));
-            window.Resources["SheetFillBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(244, 180, t), 0x19, 0x20, 0x2E));
-            window.Resources["GroupFillBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(76, 44, t), 0x60, 0x72, 0x8E));
-            window.Resources["MenuFillBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(246, 204, t), 0x20, 0x28, 0x39));
+            window.Resources["ClientTintBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(208, 128, t), 0x14, 0x14, 0x14));
+            window.Resources["SheetFillBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(246, 194, t), 0x1C, 0x1C, 0x1C));
+            window.Resources["GroupFillBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(56, 32, t), 0x5A, 0x5A, 0x5A));
+            window.Resources["MenuFillBrush"] = new SolidColorBrush(Color.FromArgb(BlendChannel(248, 210, t), 0x24, 0x24, 0x24));
         }
         else
         {
@@ -1131,8 +1131,8 @@ internal sealed class NativeWindow
         if (key == "CardFillBrush")
         {
             double factor = 1.22 - 0.46 * glassLevel;
-            int minA = dark ? 30 : 146;
-            int maxA = dark ? 68 : 248;
+            int minA = dark ? 20 : 146;
+            int maxA = dark ? 50 : 248;
             baseA = (byte)Math.Max(minA, Math.Min(maxA, (int)Math.Round(baseA * factor)));
         }
         return Color.FromArgb(baseA, BlendChannel(dim.R, bright.R, blend),
@@ -2499,7 +2499,7 @@ internal static class DesktopAcrylic
     private const int DefaultColor = -1;
     private const int AccentPolicyAttribute = 19;
     private const int AcrylicBlurBehind = 4;
-    private const uint DarkAcrylicTint = 0xB5251E18U;
+    private const uint DarkAcrylicTint = 0xD0161616U;
 
     private static int SetAttribute(IntPtr window, int attribute, int value)
     {
@@ -3470,8 +3470,8 @@ public sealed class SettingsView : ViewState
         FontLabel = "系统默认";
         IntervalSeconds = 60;
         IntervalLabel = "1 分钟";
-        VersionBadge = "v74.0";
-        CurrentVersionText = "当前版本 v74.0";
+        VersionBadge = "v74.1";
+        CurrentVersionText = "当前版本 v74.1";
         UpdateStatus = "点击“检查更新”获取最新正式版本。";
         UpdateNotes = "新的功能改进和设备适配会在这里显示。点击“检查更新”获取最新正式版本。";
         UpdateAction = "check";

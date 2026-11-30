@@ -12,6 +12,11 @@ runtime/
 /open-update.request
 /tray_pid.txt
 /battery_*.json
+/battery_usage.lock
 /low_battery_alert.json
 /low_battery_alert.lock
+/close-panel.request
+/F87ProV2D-diagnostic.json
 /native/NexusNative.exe
+/native/NexusBackend.exe
+/native/NexusBackend-*.tmp.exe

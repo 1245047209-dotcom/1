@@ -579,14 +579,12 @@ namespace NexusUi
             if (!RimOnly)
             {
                 double sheenR = Math.Max(64.0, span * (0.56 + 0.28 * bloom));
-                int maxSheen = Glass.Dark ? 28 : 66;
+                int maxSheen = Glass.Dark ? 26 : 66;
                 double rawSheen = Glass.Dark ? (9.5 * glow + 13.0 * bloom) * k : (20.0 * glow + 28.0 * bloom) * k;
                 byte sheenA = (byte)Math.Max(0, Math.Min(maxSheen, (int)Math.Round(rawSheen)));
                 if (sheenA > 0)
                 {
-                    Color tint = Glass.Dark
-                        ? Color.FromArgb(sheenA, 0xDC, 0xEC, 0xFF)
-                        : Color.FromArgb(sheenA, 0xFF, 0xFF, 0xFF);
+                    Color tint = Color.FromArgb(sheenA, 0xFF, 0xFF, 0xFF);
                     var sheen = new RadialGradientBrush(tint, Color.FromArgb(0, tint.R, tint.G, tint.B))
                     {
                         MappingMode = BrushMappingMode.Absolute,
@@ -601,14 +599,12 @@ namespace NexusUi
             }
 
             double rimR = Math.Max(46.0, Math.Min(145.0, span * 0.48)) * (1.0 + 0.32 * bloom);
-            int maxRim = Glass.Dark ? 64 : 215;
-            double rawRim = Glass.Dark ? (30.0 * glow + 20.0 * bloom) * k : (122.0 * glow + 54.0 * bloom) * k;
+            int maxRim = Glass.Dark ? 56 : 215;
+            double rawRim = Glass.Dark ? (28.0 * glow + 18.0 * bloom) * k : (122.0 * glow + 54.0 * bloom) * k;
             byte rimA = (byte)Math.Max(0, Math.Min(maxRim, (int)Math.Round(rawRim)));
             if (rimA > 0 && w > 2 && h > 2)
             {
-                Color rimColor = Glass.Dark
-                    ? Color.FromArgb(rimA, 0xDE, 0xEE, 0xFF)
-                    : Color.FromArgb(rimA, 0xFF, 0xFF, 0xFF);
+                Color rimColor = Color.FromArgb(rimA, 0xFF, 0xFF, 0xFF);
                 var rimBrush = new RadialGradientBrush(rimColor, Color.FromArgb(0, rimColor.R, rimColor.G, rimColor.B))
                 {
                     MappingMode = BrushMappingMode.Absolute,
@@ -767,17 +763,17 @@ namespace NexusUi
             if (Glass.Active && wellRadius > 6.0)
             {
                 double strength = 0.65 + 0.55 * Glass.Level;
-                byte topA = (byte)Math.Min(140, Math.Round((Glass.Dark ? 24 : 96) * strength));
-                byte botA = (byte)Math.Min(60, Math.Round((Glass.Dark ? 7 : 26) * strength));
-                Color baseTint = Glass.Dark ? Color.FromRgb(0xDC, 0xE8, 0xFA) : Colors.White;
+                byte topA = (byte)Math.Min(140, Math.Round((Glass.Dark ? 18 : 96) * strength));
+                byte botA = (byte)Math.Min(60, Math.Round((Glass.Dark ? 5 : 26) * strength));
+                Color baseTint = Colors.White;
                 var wellFill = new LinearGradientBrush(
                     Color.FromArgb(topA, baseTint.R, baseTint.G, baseTint.B),
                     Color.FromArgb(botA, baseTint.R, baseTint.G, baseTint.B),
                     new Point(0.15, 0.05), new Point(0.85, 0.95));
                 wellFill.Freeze();
 
-                byte rimTopA = (byte)Math.Min(185, Math.Round((Glass.Dark ? 30 : 138) * strength));
-                byte rimBotA = (byte)Math.Min(80, Math.Round((Glass.Dark ? 10 : 48) * strength));
+                byte rimTopA = (byte)Math.Min(185, Math.Round((Glass.Dark ? 24 : 138) * strength));
+                byte rimBotA = (byte)Math.Min(80, Math.Round((Glass.Dark ? 8 : 48) * strength));
                 var wellRim = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 1) };
                 wellRim.GradientStops.Add(new GradientStop(Color.FromArgb(rimTopA, baseTint.R, baseTint.G, baseTint.B), 0.0));
                 wellRim.GradientStops.Add(new GradientStop(Color.FromArgb(0, baseTint.R, baseTint.G, baseTint.B), 0.55));
@@ -1225,7 +1221,7 @@ namespace NexusUi
         private void OnOpticalChanged(object sender, EventArgs args)
         {
             if (trackEdgeBrush != null)
-                trackEdgeBrush.Color = Glass.Dark ? Color.FromArgb(0x16, 0xDC, 0xE8, 0xFA) : Color.FromArgb(0x14, 0x0F, 0x23, 0x3C);
+                trackEdgeBrush.Color = Glass.Dark ? Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x14, 0x0F, 0x23, 0x3C);
             SyncLensState(false);
         }
 
@@ -1255,7 +1251,7 @@ namespace NexusUi
             };
 
             trackEdgeBrush = new SolidColorBrush(Glass.Dark
-                ? Color.FromArgb(0x16, 0xDC, 0xE8, 0xFA)
+                ? Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF)
                 : Color.FromArgb(0x14, 0x0F, 0x23, 0x3C));
 
             trackHost = new Border
@@ -1272,7 +1268,7 @@ namespace NexusUi
             };
 
             thumbFill = new SolidColorBrush(Color.FromArgb(0xF5, 0xFF, 0xFF, 0xFF));
-            thumbRim = new SolidColorBrush(Color.FromArgb(0x66, 0xE8, 0xF2, 0xFF));
+            thumbRim = new SolidColorBrush(Color.FromArgb(0x4D, 0xFF, 0xFF, 0xFF));
             thumbScale = new ScaleTransform(1.0, 1.0);
             thumbSlide = new TranslateTransform();
             var group = new TransformGroup();
@@ -1513,11 +1509,11 @@ namespace NexusUi
             double targetLensOpacity = active ? 1.0 : 0.0;
 
             Color targetFill = active
-                ? (Glass.Dark ? Color.FromArgb(0x1E, 0xDC, 0xEE, 0xFF) : Color.FromArgb(0x32, 0xFF, 0xFF, 0xFF))
-                : (Glass.Dark ? Color.FromArgb(0xDC, 0xF0, 0xF6, 0xFF) : Color.FromArgb(0xF5, 0xFF, 0xFF, 0xFF));
+                ? (Glass.Dark ? Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x32, 0xFF, 0xFF, 0xFF))
+                : (Glass.Dark ? Color.FromArgb(0xE2, 0xF2, 0xF2, 0xF2) : Color.FromArgb(0xF5, 0xFF, 0xFF, 0xFF));
             Color targetRim = active
                 ? (Glass.Dark ? Color.FromArgb(0x10, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF))
-                : (Glass.Dark ? Color.FromArgb(0x66, 0xE8, 0xF2, 0xFF) : Color.FromArgb(0x26, 0x0F, 0x23, 0x3C));
+                : (Glass.Dark ? Color.FromArgb(0x4D, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0x26, 0x0F, 0x23, 0x3C));
 
             trackHost.CornerRadius = new CornerRadius(active ? 3.75 : 3.0);
             fillBar.CornerRadius = new CornerRadius(active ? 3.75 : 3.0);

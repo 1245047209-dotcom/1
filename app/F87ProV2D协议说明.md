@@ -30,6 +30,5 @@ https://github.com/JKWTCN/BatteryMonitor/blob/50f628c1ae1ced004e9fa03737cee9d6a5
 4. 切到 2.4G 模式，按键唤醒后点击刷新。
 5. 没有旧版 F87 Pro 在线时，托盘读取已加入的 F87 Pro V2D。
 
-若仍无法读取，可运行安装目录中的 `F87ProV2D读取诊断.bat`。
-它会在本机生成 `F87ProV2D-诊断.json`，包含接口报告长度和设备信息查询收发记录，
-不记录按键、设备序列号或完整设备实例路径，也不会自动上传报告。
+若仍无法读取，可运行 `F87ProV2D读取诊断.bat`。它会在程序目录中生成
+`F87ProV2D-diagnostic.json`，记录匹配到的接收器的电量、状态、来源和读取错误。

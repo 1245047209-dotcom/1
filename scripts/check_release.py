@@ -1,22 +1,22 @@
-"""Run source regressions or verify an installed payload without hardware I/O."""
+"""Verify the tagged Go payload and every installed source/resource hash."""
 from pathlib import Path
 import hashlib
 import json
+import subprocess
 import sys
-import unittest
+
 
 payload = Path(sys.argv[1]).resolve()
-sys.path.insert(0, str(payload))
-expected = json.loads((Path(__file__).resolve().parent.parent/"release-input/release.json").read_text(encoding="utf-8"))["tag"]
-if (payload/"VERSION").read_text(encoding="utf-8-sig").strip() != expected:
+expected = json.loads((Path(__file__).resolve().parent.parent / "release-input/release.json").read_text(encoding="utf-8"))["tag"]
+manifest = json.loads((payload / "SOURCE_MANIFEST.json").read_text(encoding="utf-8"))
+if (payload / "VERSION").read_text(encoding="utf-8-sig").strip() != expected or manifest["version"] != expected:
     raise SystemExit("Installed VERSION mismatch")
-if len(sys.argv) > 2 and sys.argv[2] == "--installed":
-    manifest = json.loads((payload/"SOURCE_MANIFEST.json").read_text(encoding="utf-8"))
-    for name, digest in manifest["files"].items():
-        if hashlib.sha256((payload/name).read_bytes()).hexdigest() != digest:
-            raise SystemExit(f"Installed content differs: {name}")
-    print("Installed source/resource hashes match the tested payload")
-else:
-    result = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.discover(str(payload/"tests")))
-    if not result.wasSuccessful():
-        raise SystemExit(1)
+if (payload / "runtime").exists() or (payload / "my_devices.pyw").exists():
+    raise SystemExit("Legacy Python payload remains in the installation")
+for name, digest in manifest["files"].items():
+    if hashlib.sha256((payload / name).read_bytes()).hexdigest() != digest:
+        raise SystemExit(f"Installed content differs: {name}")
+build = subprocess.check_output(["go", "version", "-m", str(payload / "native/NexusBackend.exe")], text=True)
+if "nexus.local/backend/cmd/nexus" not in build or "GOARCH=amd64" not in build:
+    raise SystemExit("Unexpected Go backend executable")
+print(f"Verified installed {expected} manifest and Go executable")
