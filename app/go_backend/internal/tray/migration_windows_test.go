@@ -3,6 +3,7 @@ package tray
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -37,5 +38,48 @@ func TestMigrateOnlyOwnedStartupLink(t *testing.T) {
 		if err != nil || !matchingPath(found, expected) || gotArgs != expectedArgs {
 			t.Fatalf("link target %q %q, error %v; want %q %q", found, gotArgs, err, expected, expectedArgs)
 		}
+	}
+}
+
+// Exercise the real Windows Startup folder on a disposable release runner.
+func TestReleaseStartupLinkFixture(t *testing.T) {
+	base := os.Getenv("NEXUS_RELEASE_UPGRADE_BASE")
+	step := os.Getenv("NEXUS_RELEASE_UPGRADE_STEP")
+	if base == "" || step == "" {
+		t.Skip("release upgrade fixture not requested")
+	}
+	if os.Getenv("GITHUB_ACTIONS") != "true" || !filepath.IsAbs(base) {
+		t.Fatal("fixture requires an absolute installation path on a GitHub runner")
+	}
+	version, err := os.ReadFile(filepath.Join(base, "VERSION"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	startup, err := knownFolder(&folderStartup)
+	if err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(startup, startupLink)
+	switch step {
+	case "create":
+		if strings.TrimSpace(string(version)) != "v74.0" {
+			t.Fatal("unexpected baseline installation")
+		}
+		legacy := filepath.Join(base, "runtime", "pythonw.exe")
+		args := `"` + filepath.Join(base, "tray_app.py") + `"`
+		if err := createShortcut(link, legacy, args, base, "v74.0 upgrade fixture", ""); err != nil {
+			t.Fatal(err)
+		}
+	case "verify":
+		target, args, err := readShortcut(link)
+		if err != nil || !matchingPath(target, filepath.Join(base, "native", "NexusBackend.exe")) || args != "--tray" {
+			t.Fatalf("startup link was not retargeted: %q %q, %v", target, args, err)
+		}
+		enabled, err := AutostartEnabled()
+		if err != nil || enabled {
+			t.Fatalf("disabled startup entry changed: %t, %v", enabled, err)
+		}
+	default:
+		t.Fatalf("unknown upgrade fixture step %q", step)
 	}
 }
