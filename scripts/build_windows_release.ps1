@@ -64,14 +64,17 @@ $sentinels = @{
 }
 foreach ($name in $sentinels.Keys) { [IO.File]::WriteAllText((Join-Path $baseline $name),$sentinels[$name]) }
 $shell = New-Object -ComObject WScript.Shell
-$startupPath = Join-Path ([Environment]::GetFolderPath('Startup')) '电量托盘.lnk'
+$startupFolder = [Environment]::GetFolderPath('Startup', 'DoNotVerify')
+New-Item -ItemType Directory -Path $startupFolder -Force | Out-Null
+$startupName = '电量托盘.lnk'
+$startupPath = Join-Path $startupFolder $startupName
 $link = $shell.CreateShortcut($startupPath)
 $link.TargetPath = Join-Path $baseline 'runtime/pythonw.exe'
 $link.Arguments = '"' + (Join-Path $baseline 'tray_app.py') + '"'
 $link.Save()
 $approval = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder'
 New-Item -Path $approval -Force | Out-Null
-New-ItemProperty -LiteralPath $approval -Name '电量托盘.lnk' -PropertyType Binary `
+New-ItemProperty -LiteralPath $approval -Name $startupName -PropertyType Binary `
     -Value ([byte[]]@(3,0,0,0,0,0,0,0,0,0,0,0)) -Force | Out-Null
 
 $installer = Join-Path $dist $meta.installer
@@ -82,7 +85,7 @@ foreach ($name in $sentinels.Keys) {
     }
 }
 $migrated = $shell.CreateShortcut($startupPath)
-$setting = Get-ItemPropertyValue -LiteralPath $approval -Name '电量托盘.lnk'
+$setting = Get-ItemPropertyValue -LiteralPath $approval -Name $startupName
 python -c 'import os,sys; raise SystemExit(0 if os.path.samefile(sys.argv[1], sys.argv[2]) else 1)' $migrated.TargetPath (Join-Path $baseline 'native/NexusBackend.exe')
 if ($LASTEXITCODE -ne 0 -or $migrated.Arguments -ne '--tray' -or $setting[0] -ne 3) {
     throw 'Upgrade did not preserve and retarget the disabled startup entry'
