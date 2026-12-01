@@ -45,6 +45,7 @@ func TestMigrateOnlyOwnedStartupLink(t *testing.T) {
 func TestReleaseStartupLinkFixture(t *testing.T) {
 	base := os.Getenv("NEXUS_RELEASE_UPGRADE_BASE")
 	step := os.Getenv("NEXUS_RELEASE_UPGRADE_STEP")
+	expectedVersion := os.Getenv("NEXUS_RELEASE_UPGRADE_EXPECTED")
 	if base == "" || step == "" {
 		t.Skip("release upgrade fixture not requested")
 	}
@@ -55,6 +56,9 @@ func TestReleaseStartupLinkFixture(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if installed := strings.TrimSpace(string(version)); expectedVersion == "" || installed != expectedVersion {
+		t.Fatalf("installed version %q at %s; want %q", installed, step, expectedVersion)
+	}
 	startup, err := knownFolder(&folderStartup)
 	if err != nil {
 		t.Fatal(err)
@@ -62,12 +66,9 @@ func TestReleaseStartupLinkFixture(t *testing.T) {
 	link := filepath.Join(startup, startupLink)
 	switch step {
 	case "create":
-		if strings.TrimSpace(string(version)) != "v74.0" {
-			t.Fatal("unexpected baseline installation")
-		}
 		legacy := filepath.Join(base, "runtime", "pythonw.exe")
 		args := `"` + filepath.Join(base, "tray_app.py") + `"`
-		if err := createShortcut(link, legacy, args, base, "v74.0 upgrade fixture", ""); err != nil {
+		if err := createShortcut(link, legacy, args, base, "Nexus legacy upgrade fixture", ""); err != nil {
 			t.Fatal(err)
 		}
 	case "verify":

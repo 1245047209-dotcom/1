@@ -71,13 +71,14 @@ foreach ($name in $sentinels.Keys) { [IO.File]::WriteAllText((Join-Path $baselin
 function TestStartupLink([string]$step) {
     $env:NEXUS_RELEASE_UPGRADE_BASE = $baseline
     $env:NEXUS_RELEASE_UPGRADE_STEP = $step
+    $env:NEXUS_RELEASE_UPGRADE_EXPECTED = if ($step -eq 'create') { $meta.base_installer.tag } else { $meta.tag }
     Push-Location -LiteralPath (Join-Path $repoRoot 'app/go_backend')
     try {
         go test -count=1 -v -run '^TestReleaseStartupLinkFixture$' ./internal/tray
         if ($LASTEXITCODE -ne 0) { throw "Startup migration fixture failed at $step" }
     } finally {
         Pop-Location
-        Remove-Item Env:NEXUS_RELEASE_UPGRADE_BASE,Env:NEXUS_RELEASE_UPGRADE_STEP
+        Remove-Item Env:NEXUS_RELEASE_UPGRADE_BASE,Env:NEXUS_RELEASE_UPGRADE_STEP,Env:NEXUS_RELEASE_UPGRADE_EXPECTED
     }
 }
 New-Item -ItemType Directory -Path ([Environment]::GetFolderPath('Startup', 'DoNotVerify')) -Force | Out-Null

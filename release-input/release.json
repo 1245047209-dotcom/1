@@ -5,7 +5,8 @@
   "installer_max_bytes": 20000000,
   "base_installer": {
     "url": "https://github.com/1245047209-dotcom/1/releases/download/v73.9/Nexus-v73.9-Windows-x64-Setup.exe",
-    "sha256": "2094b713cfad38c20ab89a4ff07c71cc632b354b2a9bb4ea4038f97984b89e63"
+    "sha256": "2094b713cfad38c20ab89a4ff07c71cc632b354b2a9bb4ea4038f97984b89e63",
+    "tag": "v73.9"
   },
   "compiler": {
     "url": "https://github.com/jrsoftware/issrc/releases/download/is-6_4_3/innosetup-6.4.3.exe",
