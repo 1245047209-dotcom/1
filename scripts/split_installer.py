@@ -12,7 +12,7 @@ def main():
     parts = []
     size = 0
     with installer.open("rb") as stream:
-        while chunk := stream.read(2 * 1024 * 1024):
+        while chunk := stream.read(1024 * 1024):
             name = f"Nexus-{tag}-part-{len(parts) + 1:02d}.bin"
             with installer.with_name(name).open("xb") as part:
                 part.write(chunk)

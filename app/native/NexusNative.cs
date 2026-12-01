@@ -3470,8 +3470,8 @@ public sealed class SettingsView : ViewState
         FontLabel = "系统默认";
         IntervalSeconds = 60;
         IntervalLabel = "1 分钟";
-        VersionBadge = "v74.3";
-        CurrentVersionText = "当前版本 v74.3";
+        VersionBadge = "v74.4";
+        CurrentVersionText = "当前版本 v74.4";
         UpdateStatus = "点击“检查更新”获取最新正式版本。";
         UpdateNotes = "新的功能改进和设备适配会在这里显示。点击“检查更新”获取最新正式版本。";
         UpdateAction = "check";

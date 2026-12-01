@@ -36,23 +36,27 @@ end;
 procedure DownloadPart(const Name, Hash: String; const ExpectedSize: Integer);
 var
   Attempt, ActualSize: Integer;
-  PartPath: String;
+  PartPath, URL: String;
 begin
   PartPath := ExpandConstant('{tmp}\') + Name;
-  for Attempt := 1 to 3 do
+  for Attempt := 1 to 8 do
   begin
     DownloadPage.Clear;
-    DownloadPage.Add('{#RepoAssetURL}' + Name, Name, Hash);
+    URL := '{#RepoAssetURL}' + Name;
+    if Attempt > 1 then
+      URL := URL + '?nexus-retry=' + IntToStr(Attempt);
+    DownloadPage.Add(URL, Name, Hash);
     try
       DownloadPage.Download;
       if not FileSize(PartPath, ActualSize) or (ActualSize <> ExpectedSize) then
         RaiseException('下载分段大小不符：' + Name);
       Exit;
     except
-      if DownloadPage.AbortedByUser or (Attempt = 3) then
+      if DownloadPage.AbortedByUser or (Attempt = 8) then
         RaiseException(GetExceptionMessage);
       Log('Retrying ' + Name + ': ' + GetExceptionMessage);
       DeleteFile(PartPath);
+      Sleep(500 * Attempt);
     end;
   end;
 end;
