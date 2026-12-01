@@ -405,7 +405,7 @@ func (p *panel) handle(event action) {
 func currentVersion(base string) string {
 	data, err := os.ReadFile(filepath.Join(base, "VERSION"))
 	if err != nil {
-		return "v74.1"
+		return "v74.2"
 	}
 	return strings.TrimSpace(strings.TrimPrefix(string(data), "\uFEFF"))
 }

@@ -2027,7 +2027,7 @@
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </ContentControl>
                                             <TextBlock Grid.Column="1" Text="软件更新" FontSize="14" VerticalAlignment="Center"/>
-                                            <TextBlock Grid.Column="2" Text="{Binding VersionBadge, FallbackValue=v74.1}"
+                                            <TextBlock Grid.Column="2" Text="{Binding VersionBadge, FallbackValue=v74.2}"
                                                        Foreground="{Binding VersionBadgeBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                             <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="10"
                                                        Foreground="{DynamicResource ChevronBrush}" VerticalAlignment="Center"/>
@@ -2114,7 +2114,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-                                    <TextBlock Text="{Binding CurrentVersionText, FallbackValue=当前版本 v74.1}" Style="{StaticResource Subtle}" FontSize="12" Margin="0,0,0,8"/>
+                                    <TextBlock Text="{Binding CurrentVersionText, FallbackValue=当前版本 v74.2}" Style="{StaticResource Subtle}" FontSize="12" Margin="0,0,0,8"/>
                                     <Border Grid.Row="1" CornerRadius="10" Background="{DynamicResource SoftFillBrush}" Padding="12,10" Margin="0,0,0,10">
                                         <TextBlock Text="{Binding UpdateStatus, FallbackValue=点击“检查更新”获取最新正式版本。}"
                                                    FontSize="12.5" TextWrapping="Wrap"/>

@@ -1,10 +1,11 @@
 {
-  "tag": "v74.1",
-  "installer": "Nexus-v74.1-Windows-x64-Setup.exe",
-  "source": "Nexus-v74.1-source.zip",
+  "tag": "v74.2",
+  "installer": "Nexus-v74.2-Windows-x64-Setup.exe",
+  "source": "Nexus-v74.2-source.zip",
+  "installer_max_bytes": 20000000,
   "base_installer": {
-    "url": "https://github.com/1245047209-dotcom/1/releases/download/v74.0/Nexus-v74.0-Windows-x64-Setup.exe",
-    "sha256": "39819de6ccf7fd230cd4db4eae5e0ebf7f1f9ebe24626f202c45e0d003ae954d"
+    "url": "https://github.com/1245047209-dotcom/1/releases/download/v73.9/Nexus-v73.9-Windows-x64-Setup.exe",
+    "sha256": "2094b713cfad38c20ab89a4ff07c71cc632b354b2a9bb4ea4038f97984b89e63"
   },
   "compiler": {
     "url": "https://github.com/jrsoftware/issrc/releases/download/is-6_4_3/innosetup-6.4.3.exe",

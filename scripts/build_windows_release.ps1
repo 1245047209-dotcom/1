@@ -6,6 +6,7 @@ $buildRoot = Join-Path $env:RUNNER_TEMP ('nexus-build-' + $meta.tag)
 New-Item -ItemType Directory -Path $buildRoot | Out-Null
 $dist = Join-Path $repoRoot 'dist'
 $payload = Join-Path $buildRoot 'payload'
+$installerPayload = Join-Path $buildRoot 'installer-payload'
 $baseline = Join-Path $buildRoot 'baseline'
 $compiler = Join-Path $buildRoot 'compiler'
 
@@ -47,10 +48,14 @@ try {
 python (Join-Path $PSScriptRoot 'stage_payload.py') $repoRoot $baseline $payload $frontend $backend
 if ($LASTEXITCODE -ne 0) { throw 'Payload staging failed' }
 
+# Keep the original artwork in the source archive and optimize only the installer copy.
+Copy-Item -LiteralPath $payload -Destination $installerPayload -Recurse
+& (Join-Path $PSScriptRoot 'optimize_installer_artwork.ps1') -PayloadPath $installerPayload
+
 New-Item -ItemType Directory -Path $dist | Out-Null
 $numericVersion = $meta.tag.Substring(1)
 while (($numericVersion.Split('.')).Count -lt 3) { $numericVersion += '.0' }
-& (Join-Path $compiler 'ISCC.exe') ('/DPayloadDir='+$payload) ('/DDistDir='+$dist) ('/DReleaseTag='+$meta.tag) ('/DAppVersion='+$numericVersion) (Join-Path $PSScriptRoot 'Nexus.iss')
+& (Join-Path $compiler 'ISCC.exe') ('/DPayloadDir='+$installerPayload) ('/DDistDir='+$dist) ('/DReleaseTag='+$meta.tag) ('/DAppVersion='+$numericVersion) (Join-Path $PSScriptRoot 'Nexus.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed' }
 
 # Exercise an actual upgrade in the disposable runner.
@@ -83,6 +88,10 @@ New-ItemProperty -LiteralPath $approval -Name '电量托盘.lnk' -PropertyType B
     -Value ([byte[]]@(3,0,0,0,0,0,0,0,0,0,0,0)) -Force | Out-Null
 
 $installer = Join-Path $dist $meta.installer
+$installerSize = (Get-Item -LiteralPath $installer).Length
+if ($meta.installer_max_bytes -and $installerSize -gt $meta.installer_max_bytes) {
+    throw "Installer size $installerSize exceeds the release download limit of $($meta.installer_max_bytes) bytes"
+}
 RunSetup $installer @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-','/NOICONS','/TASKS=""',('/DIR="'+$baseline+'"'),('/LOG="'+(Join-Path $buildRoot 'smoke-install.log')+'"'))
 foreach ($name in $sentinels.Keys) {
     if ([IO.File]::ReadAllText((Join-Path $baseline $name)) -ne $sentinels[$name]) {
