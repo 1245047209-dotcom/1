@@ -29,7 +29,7 @@ jobs:
           name: Nexus-verified-release
           path: dist/*
           if-no-files-found: error
-      - name: Publish complete release
+      - name: Upload the release candidate
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -43,5 +43,19 @@ jobs:
           $artifacts = @(Get-ChildItem dist -File | ForEach-Object FullName)
           gh release create $tag @artifacts --draft --target $env:GITHUB_SHA --title "Nexus $tag" --notes-file release-input/notes.md
           if ($LASTEXITCODE -ne 0) { throw 'Release asset upload failed' }
-          gh release edit $tag --draft=false --latest
-          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
+          gh release edit $tag --draft=false --prerelease --latest=false
+          if ($LASTEXITCODE -ne 0) { throw 'Release candidate publication failed' }
+      - name: Test publicly hosted online setup over v73.9
+        shell: pwsh
+        run: ./scripts/check_online_release.ps1
+      - name: Set the verified release as latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $meta = Get-Content release-input/release.json -Raw | ConvertFrom-Json
+          if ($meta.hold_for_network_check) { Write-Output 'Waiting for an external download check.'; exit 0 }
+          gh release edit $meta.tag --prerelease=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release promotion failed' }

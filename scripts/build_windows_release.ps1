@@ -55,7 +55,9 @@ Copy-Item -LiteralPath $payload -Destination $installerPayload -Recurse
 New-Item -ItemType Directory -Path $dist | Out-Null
 $numericVersion = $meta.tag.Substring(1)
 while (($numericVersion.Split('.')).Count -lt 3) { $numericVersion += '.0' }
-& (Join-Path $compiler 'ISCC.exe') ('/DPayloadDir='+$installerPayload) ('/DDistDir='+$dist) ('/DReleaseTag='+$meta.tag) ('/DAppVersion='+$numericVersion) (Join-Path $PSScriptRoot 'Nexus.iss')
+$fullInstallerDir = Join-Path $buildRoot 'full-installer'
+New-Item -ItemType Directory -Path $fullInstallerDir | Out-Null
+& (Join-Path $compiler 'ISCC.exe') ('/DPayloadDir='+$installerPayload) ('/DDistDir='+$fullInstallerDir) ('/DReleaseTag='+$meta.tag) ('/DAppVersion='+$numericVersion) (Join-Path $PSScriptRoot 'Nexus.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed' }
 
 # Exercise an actual upgrade in the disposable runner.
@@ -88,7 +90,7 @@ New-Item -Path $approval -Force | Out-Null
 New-ItemProperty -LiteralPath $approval -Name '电量托盘.lnk' -PropertyType Binary `
     -Value ([byte[]]@(3,0,0,0,0,0,0,0,0,0,0,0)) -Force | Out-Null
 
-$installer = Join-Path $dist $meta.installer
+$installer = Join-Path $fullInstallerDir $meta.installer
 $installerSize = (Get-Item -LiteralPath $installer).Length
 if ($meta.installer_max_bytes -and $installerSize -gt $meta.installer_max_bytes) {
     throw "Installer size $installerSize exceeds the release download limit of $($meta.installer_max_bytes) bytes"
@@ -104,6 +106,20 @@ python (Join-Path $PSScriptRoot 'check_release.py') $baseline
 if ($LASTEXITCODE -ne 0) { throw 'Installed payload verification failed' }
 python (Join-Path $PSScriptRoot 'check_native_main.py') $baseline
 if ($LASTEXITCODE -ne 0) { throw 'Installed Go main-window or tray smoke failed' }
+if ($meta.offline_installer) {
+    $offlineInstaller = Join-Path $dist $meta.offline_installer
+    Move-Item -LiteralPath $installer -Destination $offlineInstaller
+    $bootstrapScript = Join-Path $buildRoot 'Nexus-bootstrap.iss'
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Nexus-bootstrap.iss') -Destination $bootstrapScript
+    python (Join-Path $PSScriptRoot 'split_installer.py') $offlineInstaller (Join-Path $buildRoot 'bootstrap-parts.iss') $meta.tag
+    if ($LASTEXITCODE -ne 0) { throw 'Installer split failed' }
+    $assetUrl = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$($meta.tag)/"
+    & (Join-Path $compiler 'ISCC.exe') ('/DDistDir='+$dist) ('/DReleaseTag='+$meta.tag) ('/DAppVersion='+$numericVersion) ('/DRepoAssetURL='+$assetUrl) $bootstrapScript
+    if ($LASTEXITCODE -ne 0) { throw 'Online setup compilation failed' }
+    if ((Get-Item -LiteralPath (Join-Path $dist $meta.installer)).Length -gt 3000000) { throw 'Online setup exceeds 3 MB' }
+} else {
+    Move-Item -LiteralPath $installer -Destination (Join-Path $dist $meta.installer)
+}
 python (Join-Path $PSScriptRoot 'finalize_release.py') $payload $dist
 if ($LASTEXITCODE -ne 0) { throw 'Artifact/checksum preparation failed' }
 Write-Output "Verified source, Go/WPF startup, and upgrade preservation for $($meta.tag)."

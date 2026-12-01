@@ -1,4 +1,4 @@
-Nexus 外设电量中心 v74.2 Go 后端版
+Nexus 外设电量中心 v74.3 Go 后端版
 
 打开主窗口：双击 launch_source.bat
 启动电量托盘：双击「电量托盘.bat」
