@@ -807,8 +807,11 @@ internal sealed class NativeWindow
         bool custom = PanelFonts.TryResolve(choice, out family, out body, out emphasis);
         window.FontFamily = custom ? family : systemFontFamily;
         window.FontWeight = custom ? body : systemFontWeight;
-        window.Resources["UiStrongWeight"] = custom ? emphasis : FontWeights.SemiBold;
-        window.Resources["UiHeadingWeight"] = custom ? emphasis : FontWeights.Bold;
+        // Avoid adding another bold step to an already weighted body face.
+        FontWeight strong = custom ? emphasis : FontWeights.Medium;
+        if (custom && body.ToOpenTypeWeight() > 400) strong = body;
+        window.Resources["UiStrongWeight"] = strong;
+        window.Resources["UiHeadingWeight"] = custom ? emphasis : FontWeights.SemiBold;
         if (custom)
         {
             window.Resources["UiTooltipFont"] = window.FontFamily;
@@ -3470,8 +3473,8 @@ public sealed class SettingsView : ViewState
         FontLabel = "系统默认";
         IntervalSeconds = 60;
         IntervalLabel = "1 分钟";
-        VersionBadge = "v74.4";
-        CurrentVersionText = "当前版本 v74.4";
+        VersionBadge = "v74.5";
+        CurrentVersionText = "当前版本 v74.5";
         UpdateStatus = "点击“检查更新”获取最新正式版本。";
         UpdateNotes = "新的功能改进和设备适配会在这里显示。点击“检查更新”获取最新正式版本。";
         UpdateAction = "check";

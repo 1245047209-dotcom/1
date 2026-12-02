@@ -5,7 +5,8 @@
         Title="Nexus 外设电量中心" Width="438" Height="608" MinWidth="412" MinHeight="450"
         WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
         Background="{DynamicResource ClientTintBrush}" AllowsTransparency="False"
-        FontFamily="Microsoft YaHei UI, Segoe UI" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13" FontWeight="Normal"
+        Foreground="{DynamicResource TextBrush}"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Grayscale">
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="34" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
@@ -295,14 +296,15 @@
             </Setter>
         </Style>
 
-        <!-- Type scale: 29 title, 16 ring values, 14.5 row titles, 12 secondary, 11.5 captions. -->
+        <!-- Keep small Chinese text readable and reserve emphasis for names and headings. -->
         <Style x:Key="Subtle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
         </Style>
         <Style x:Key="SectionLabel" TargetType="TextBlock" BasedOn="{StaticResource Subtle}">
-            <Setter Property="FontSize" Value="12.5"/>
-            <Setter Property="FontWeight" Value="{DynamicResource UiStrongWeight}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
         </Style>
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource CardFillBrush}"/>
@@ -444,8 +446,8 @@
 
         <!-- Buttons: hover tint, deeper press tint, scale down on press and spring back on release. -->
         <Style x:Key="PillButton" TargetType="Button">
-            <Setter Property="FontSize" Value="12.5"/>
-            <Setter Property="FontWeight" Value="{DynamicResource UiStrongWeight}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="Height" Value="32"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
@@ -1136,7 +1138,7 @@
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                    <TextBlock Text="{Binding HeaderTime}" Style="{StaticResource Subtle}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding HeaderTime}" Style="{StaticResource Subtle}" FontSize="13" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
             </Grid>
 
@@ -1215,7 +1217,7 @@
                                                     </Grid>
                                                     <nx:CountingText Value="{Binding Level}" Placeholder="--" Foreground="{Binding TextBrush}" FontSize="15.5"
                                                                      FontWeight="{DynamicResource UiStrongWeight}" HorizontalAlignment="Center" Margin="0,9,0,1"/>
-                                                    <TextBlock Text="{Binding Label}" Style="{StaticResource Subtle}" FontSize="11.5" TextAlignment="Center"
+                                                    <TextBlock Text="{Binding Label}" Style="{StaticResource Subtle}" FontSize="13" TextAlignment="Center"
                                                                TextTrimming="CharacterEllipsis"/>
                                                 </StackPanel>
                                             </Grid>
@@ -1455,7 +1457,7 @@
                                         </Border>
                                     </StackPanel>
                                     <TextBlock Text="尚未添加外设" FontSize="15" FontWeight="{DynamicResource UiStrongWeight}" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="支持 2.4G 无线接收器、USB 外设与蓝牙设备" Style="{StaticResource Subtle}" FontSize="12"
+                                    <TextBlock Text="支持 2.4G 无线接收器、USB 外设与蓝牙设备" Style="{StaticResource Subtle}" FontSize="13"
                                                TextAlignment="Center" TextWrapping="Wrap" Margin="0,5,0,16"/>
                                     <Button x:Name="EmptyAddButton" Style="{StaticResource PillButton}" HorizontalAlignment="Center"
                                             Background="{DynamicResource RefreshButtonFillBrush}" Foreground="#F4F8FF"
@@ -1584,14 +1586,14 @@
                                 <StackPanel>
                                     <Grid>
                                         <TextBlock Text="电量趋势" FontSize="13" FontWeight="{DynamicResource UiStrongWeight}"/>
-                                        <TextBlock Text="{Binding TrendSummary}" Style="{StaticResource Subtle}" FontSize="11.5" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding TrendSummary}" Style="{StaticResource Subtle}" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                     <nx:SparklineChart x:Name="DetailSparkline" Points="{Binding HistoryPoints}"
                                                        Stroke="{Binding SparklineBrush}" GuideBrush="{DynamicResource DividerBrush}"
                                                        Height="68" Margin="0,8,0,4"/>
                                     <Grid>
-                                        <TextBlock Text="{Binding HistoryStartLabel}" Style="{StaticResource Subtle}" FontSize="11"/>
-                                        <TextBlock Text="现在" Style="{StaticResource Subtle}" FontSize="11" HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding HistoryStartLabel}" Style="{StaticResource Subtle}" FontSize="13"/>
+                                        <TextBlock Text="现在" Style="{StaticResource Subtle}" FontSize="13" HorizontalAlignment="Right"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -1836,7 +1838,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
                                                 <TextBlock Text="自动" FontSize="14"/>
-                                                <TextBlock Text="跟随 Windows 的浅色 / 深色设置" Style="{StaticResource Subtle}" FontSize="11.5" Margin="0,2,0,0"/>
+                                                <TextBlock Text="跟随 Windows 的浅色 / 深色设置" Style="{StaticResource Subtle}" FontSize="13" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <nx:IosSwitch x:Name="AutoThemeSwitch" Grid.Column="1" VerticalAlignment="Center"
                                                           IsChecked="{Binding AutoTheme, Mode=TwoWay}"
@@ -1851,7 +1853,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
                                                 <TextBlock Text="液态玻璃背景" FontSize="14"/>
-                                                <TextBlock Text="主窗口与抽屉呈现实时半透折射景深" Style="{StaticResource Subtle}" FontSize="11.5" Margin="0,2,0,0"/>
+                                                <TextBlock Text="主窗口与抽屉呈现实时半透折射景深" Style="{StaticResource Subtle}" FontSize="13" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <nx:IosSwitch x:Name="GlassSwitch" Grid.Column="1" VerticalAlignment="Center"
                                                           IsChecked="{Binding GlassBackdrop, Mode=TwoWay}"
@@ -1865,7 +1867,7 @@
                                                     <Grid Margin="0,0,2,3">
                                                         <TextBlock Text="玻璃通透浓度" FontSize="13.5" VerticalAlignment="Center"/>
                                                         <TextBlock Text="{Binding GlassLevelLabel, FallbackValue=48%}" Style="{StaticResource Subtle}"
-                                                                   FontSize="12.5" Typography.NumeralAlignment="Tabular"
+                                                                   FontSize="13" Typography.NumeralAlignment="Tabular"
                                                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                                     </Grid>
                                                     <Grid>
@@ -1874,13 +1876,13 @@
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBlock Text="温润" Style="{StaticResource Subtle}" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                        <TextBlock Text="温润" Style="{StaticResource Subtle}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                                         <nx:LiquidSlider x:Name="GlassLevelSlider" Grid.Column="1"
                                                                          Value="{Binding GlassLevel, Mode=TwoWay}"
                                                                          TrackBrush="{DynamicResource SliderTrackBrush}"
                                                                          FillBrush="{DynamicResource SliderFillBrush}"
                                                                          AutomationProperties.Name="玻璃通透浓度"/>
-                                                        <TextBlock Grid.Column="2" Text="晶透" Style="{StaticResource Subtle}" FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                                        <TextBlock Grid.Column="2" Text="晶透" Style="{StaticResource Subtle}" FontSize="13" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                                     </Grid>
                                                 </StackPanel>
                                             </StackPanel>
@@ -1901,7 +1903,7 @@
                                                 </ContentControl>
                                                 <TextBlock Grid.Column="1" Text="界面字体" FontSize="14" VerticalAlignment="Center"/>
                                                 <TextBlock Grid.Column="2" Text="{Binding FontLabel, FallbackValue=系统默认}" Style="{StaticResource Subtle}"
-                                                           FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                           FontSize="13" MaxWidth="150" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                                 <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="10"
                                                            Foreground="{DynamicResource ChevronBrush}" VerticalAlignment="Center"/>
                                             </Grid>
@@ -1946,7 +1948,7 @@
                                             </ContentControl>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
                                                 <TextBlock Text="自动刷新" FontSize="14"/>
-                                                <TextBlock Text="仅主窗口" Style="{StaticResource Subtle}" FontSize="11.5" Margin="0,2,0,0"/>
+                                                <TextBlock Text="仅主窗口" Style="{StaticResource Subtle}" FontSize="13" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <nx:IosSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding AutoRefresh, Mode=TwoWay}"
                                                           OnBrush="{DynamicResource HealthyRingBrush}" OffBrush="{DynamicResource SwitchOffBrush}"/>
@@ -2002,7 +2004,7 @@
                                             </ContentControl>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
                                                 <TextBlock Text="GPU 动画加速" FontSize="14"/>
-                                                <TextBlock Text="不支持时自动兼容" Style="{StaticResource Subtle}" FontSize="11.5" Margin="0,2,0,0"/>
+                                                <TextBlock Text="不支持时自动兼容" Style="{StaticResource Subtle}" FontSize="13" Margin="0,2,0,0"/>
                                             </StackPanel>
                                             <nx:IosSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding GpuAnimation, Mode=TwoWay}"
                                                           OnBrush="{DynamicResource HealthyRingBrush}" OffBrush="{DynamicResource SwitchOffBrush}"/>
@@ -2010,7 +2012,7 @@
                                     </StackPanel>
                                 </Border>
                                 <TextBlock Text="低电量提醒会在设备电量低于 10% 时发送 Windows 通知。" Style="{StaticResource Subtle}"
-                                           FontSize="11.5" Margin="12,7,12,0" TextWrapping="Wrap"/>
+                                           FontSize="13" Margin="12,7,12,0" TextWrapping="Wrap"/>
 
                                 <!-- 软件更新 -->
                                 <Border Style="{StaticResource Group}" Margin="0,18,0,0">
@@ -2027,7 +2029,7 @@
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </ContentControl>
                                             <TextBlock Grid.Column="1" Text="软件更新" FontSize="14" VerticalAlignment="Center"/>
-                                            <TextBlock Grid.Column="2" Text="{Binding VersionBadge, FallbackValue=v74.4}"
+                                            <TextBlock Grid.Column="2" Text="{Binding VersionBadge, FallbackValue=v74.5}"
                                                        Foreground="{Binding VersionBadgeBrush}" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                             <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="10"
                                                        Foreground="{DynamicResource ChevronBrush}" VerticalAlignment="Center"/>
@@ -2060,7 +2062,7 @@
                             <StackPanel Margin="16,4,16,22">
                                 <Border Style="{StaticResource Group}" Padding="16,12,16,14">
                                     <StackPanel>
-                                        <TextBlock Text="字体预览" Style="{StaticResource Subtle}" FontSize="11.5"/>
+                                        <TextBlock Text="字体预览" Style="{StaticResource Subtle}" FontSize="13"/>
                                         <TextBlock Text="设备" FontSize="25" FontWeight="{DynamicResource UiHeadingWeight}" Margin="0,4,0,2"/>
                                         <TextBlock Text="AULA F87 Pro  ·  已连接  ·  76%" Style="{StaticResource Subtle}" FontSize="13.5"/>
                                     </StackPanel>
@@ -2070,7 +2072,7 @@
                                 <StackPanel Visibility="{Binding ShowGetFontHint, Converter={StaticResource Visible}}" Margin="12,0,12,10">
                                     <Button x:Name="GetPuHuiTiButton" Content="获取阿里巴巴普惠体 2.0 ↗" Style="{StaticResource TextButton}"
                                             HorizontalAlignment="Left" Padding="0"/>
-                                    <TextBlock Text="安装所需字重后重新打开 Nexus 即可选择。" Style="{StaticResource Subtle}" FontSize="11.5" Margin="0,2,0,0"/>
+                                    <TextBlock Text="安装所需字重后重新打开 Nexus 即可选择。" Style="{StaticResource Subtle}" FontSize="13" Margin="0,2,0,0"/>
                                 </StackPanel>
 
                                 <Border Style="{StaticResource Group}">
@@ -2114,7 +2116,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-                                    <TextBlock Text="{Binding CurrentVersionText, FallbackValue=当前版本 v74.4}" Style="{StaticResource Subtle}" FontSize="12" Margin="0,0,0,8"/>
+                                    <TextBlock Text="{Binding CurrentVersionText, FallbackValue=当前版本 v74.5}" Style="{StaticResource Subtle}" FontSize="13" Margin="0,0,0,8"/>
                                     <Border Grid.Row="1" CornerRadius="10" Background="{DynamicResource SoftFillBrush}" Padding="12,10" Margin="0,0,0,10">
                                         <TextBlock Text="{Binding UpdateStatus, FallbackValue=点击“检查更新”获取最新正式版本。}"
                                                    FontSize="12.5" TextWrapping="Wrap"/>
@@ -2128,7 +2130,7 @@
                                             <TextBlock Text="更新说明" FontSize="13" FontWeight="{DynamicResource UiStrongWeight}" Margin="0,0,0,6"/>
                                             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" nx:Motion.SmoothScroll="True">
                                                 <TextBlock Text="{Binding UpdateNotes, FallbackValue=新的功能改进和设备适配会在这里显示。}"
-                                                           Style="{StaticResource Subtle}" FontSize="12.5" LineHeight="19" TextWrapping="Wrap"/>
+                                                           Style="{StaticResource Subtle}" FontSize="13" LineHeight="21" TextWrapping="Wrap"/>
                                             </ScrollViewer>
                                         </Grid>
                                     </Border>
@@ -2368,7 +2370,7 @@
                                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
                                                             <TextBlock Text="{Binding Model}" FontSize="14" FontWeight="{DynamicResource UiStrongWeight}"
                                                                        TextTrimming="CharacterEllipsis"/>
-                                                            <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Subtle}" FontSize="11.5"
+                                                            <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Subtle}" FontSize="13"
                                                                        TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -2417,7 +2419,7 @@
                                                                     </StackPanel>
                                                                 </Grid>
                                                             </Button>
-                                                            <TextBlock Text="{Binding DetailsText}" Style="{StaticResource Subtle}" FontSize="11.5"
+                                                            <TextBlock Text="{Binding DetailsText}" Style="{StaticResource Subtle}" FontSize="13"
                                                                        TextWrapping="Wrap" Margin="0,6,0,4"/>
                                                             <Button Name="CopyInfoBtn" Tag="{Binding InstanceId}" Content="复制设备信息"
                                                                     Style="{StaticResource TextButton}" FontSize="12.5" Height="26" Padding="0"
