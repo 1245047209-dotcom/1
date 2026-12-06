@@ -4,7 +4,11 @@ import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "nexus-upload" / "source"))
+directory = Path(__file__).resolve()
+source = directory.parents[2] / "sources" / "v74.7"
+if not source.is_dir():
+    source = directory.parents[1] / "source"
+sys.path.insert(0, str(source))
 import installer_helper as helper
 import migrate_install as migration
 

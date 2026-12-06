@@ -1,0 +1,878 @@
+{
+  "version": 1,
+  "collected_at": "2026-11-16",
+  "source_url": "https://www.aulacn.com/index/index/keyboard.html",
+  "scope": "官网机械键盘栏目；磁轴栏目未混入",
+  "models": [
+    {
+      "key": "neos75",
+      "model": "NEOS75",
+      "aliases": [
+        "NEOS75"
+      ],
+      "goods_id": "136",
+      "category_id": 25,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=136",
+      "identity_signature": null,
+      "battery_support": "pending",
+      "photos": [
+        {
+          "sku": 371,
+          "path": "assets/aula-catalog/136-371.png",
+          "display_crop": [
+            254,
+            327,
+            1549,
+            759
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20261028/Ufc1793156939EopvLC.png",
+          "sha256": "4e1d46089d2a7cf7fc46075198a4b5d734b679b7c3c629b915c0b122da06b127",
+          "swatches": [
+            "#ffffff",
+            "#dcdcdc"
+          ]
+        },
+        {
+          "sku": 372,
+          "path": "assets/aula-catalog/136-372.png",
+          "display_crop": [
+            252,
+            322,
+            1554,
+            755
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20261028/ypM1793156925eONToR.png",
+          "sha256": "c00aa640442c057c8bdf8efbc6ff02193cab1985ee3ae6436b54b4ea7db757b3",
+          "swatches": [
+            "#dadada",
+            "#8f8f8f"
+          ]
+        },
+        {
+          "sku": 373,
+          "path": "assets/aula-catalog/136-373.png",
+          "display_crop": [
+            252,
+            323,
+            1553,
+            756
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20261028/wsZ1793156897zTlHyP.png",
+          "sha256": "55350ec5bd7b6f50797eff22a18d87c3c98b32e58551554292d6a313ed68360e",
+          "swatches": [
+            "#b5b5b5",
+            "#404040"
+          ]
+        },
+        {
+          "sku": 374,
+          "path": "assets/aula-catalog/136-374.png",
+          "display_crop": [
+            253,
+            325,
+            1551,
+            758
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20261028/BiW1793156962QZoCTI.png",
+          "sha256": "9dc54da8adb73188d075018069b071bc7af7193434ea8f47794ea67f3b91db71",
+          "swatches": [
+            "#717171",
+            "#000000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f87s",
+      "model": "F87S",
+      "aliases": [
+        "F87S"
+      ],
+      "goods_id": "115",
+      "category_id": 26,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=115",
+      "identity_signature": null,
+      "battery_support": "sonix-f87s",
+      "photos": [
+        {
+          "sku": 319,
+          "path": "assets/aula-catalog/115-319.png",
+          "display_crop": [
+            321,
+            310,
+            1483,
+            755
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260821/ARL1787291352kzqcaT.png",
+          "sha256": "ef1ebd3b46aedc48800c83bb43a78f6cbce666fd0e81b287273108de0c6fdb57",
+          "swatches": [
+            "#fefefe",
+            "#eaeaea"
+          ]
+        },
+        {
+          "sku": 320,
+          "path": "assets/aula-catalog/115-320.png",
+          "display_crop": [
+            326,
+            308,
+            1479,
+            749
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260818/qyX1787025185aKeTqk.png",
+          "sha256": "b20419fa53c22a9d3aae5144a066f00b0ec6de4f6c75a6d84f8da0c9e7e3f48a",
+          "swatches": [
+            "#a2a2a2",
+            "#373737"
+          ]
+        },
+        {
+          "sku": 321,
+          "path": "assets/aula-catalog/115-321.png",
+          "display_crop": [
+            322,
+            308,
+            1482,
+            752
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260818/yNj1787025265fLzdJg.png",
+          "sha256": "13bf4fc85e3e468948bc8ca654e1ee33f2df6ff6e6065f997f8685ddf2356198",
+          "swatches": [
+            "#f1f1f1",
+            "#ffb5e2"
+          ]
+        },
+        {
+          "sku": 322,
+          "path": "assets/aula-catalog/115-322.png",
+          "display_crop": [
+            324,
+            310,
+            1484,
+            755
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260818/Tuv1787025370EGjSou.png",
+          "sha256": "33575aa0479b909db4fd53a90a4fe09f439d257251fc876ffee17ed724847da2",
+          "swatches": [
+            "#e7e7e7",
+            "#bbbbbb"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nova-98",
+      "model": "NOVA-98",
+      "aliases": [
+        "NOVA-98",
+        "NOVA98",
+        "NOVA 98"
+      ],
+      "goods_id": "110",
+      "category_id": 27,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=110",
+      "identity_signature": null,
+      "battery_support": "pending",
+      "photos": [
+        {
+          "sku": 297,
+          "path": "assets/aula-catalog/110-297.png",
+          "display_crop": [
+            207,
+            238,
+            1170,
+            573
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/muB1786604400MoXwRI.png",
+          "sha256": "0aa04afd30512f7cbbe19a0e086b66a03b08045706401ae1239956a36ed35157",
+          "swatches": [
+            "#ebe6ea",
+            "#a39f9c"
+          ]
+        },
+        {
+          "sku": 298,
+          "path": "assets/aula-catalog/110-298.png",
+          "display_crop": [
+            206,
+            239,
+            1163,
+            572
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/HEo1786604378clOSWq.png",
+          "sha256": "2e5f033502240f41647f6037fa0a667d00ae023e61b6ddf5ce22b28cca72deeb",
+          "swatches": [
+            "#cbcbcb",
+            "#656565"
+          ]
+        },
+        {
+          "sku": 300,
+          "path": "assets/aula-catalog/110-300.png",
+          "display_crop": [
+            205,
+            237,
+            1169,
+            573
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/Hys1786604359FJNSkd.png",
+          "sha256": "d67557fe2597aaa5413ce3fcc067f983ce6e1c43b38a6228bc784585660c6608",
+          "swatches": [
+            "#ef5149",
+            "#dfdfdf"
+          ]
+        },
+        {
+          "sku": 299,
+          "path": "assets/aula-catalog/110-299.png",
+          "display_crop": [
+            207,
+            240,
+            1168,
+            575
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/hSD1786604338adsDPB.png",
+          "sha256": "051e4ba4f0bd7c7dd8d2f69af12fd01bd14e1115c24e2a98b4d707467fcb7756",
+          "swatches": [
+            "#d5cea9",
+            "#1c1c1c"
+          ]
+        },
+        {
+          "sku": 301,
+          "path": "assets/aula-catalog/110-301.png",
+          "display_crop": [
+            205,
+            243,
+            1165,
+            577
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/yei1786604320ELVykj.png",
+          "sha256": "7d598a0ea0a6c99e4842563a3c093e3e194de39dbee3cc025c6d1920e0f17594",
+          "swatches": [
+            "#494848",
+            "#1b1b1c"
+          ]
+        },
+        {
+          "sku": 330,
+          "path": "assets/aula-catalog/110-330.png",
+          "display_crop": [
+            267,
+            318,
+            1533,
+            755
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260901/alC1788230485QjhezN.png",
+          "sha256": "16d3d31b9bc5a24d5a3884864fbdab41808e175b8c474df526045deb70b4749c",
+          "swatches": [
+            "#ffffff",
+            "#ffccf5"
+          ]
+        },
+        {
+          "sku": 331,
+          "path": "assets/aula-catalog/110-331.png",
+          "display_crop": [
+            262,
+            318,
+            1533,
+            763
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260901/IFr1788230591BydGHA.png",
+          "sha256": "68ca53de059ea133ee0c3f6d5461a11d4eefd4db68a848ee23ba83425bd7583d",
+          "swatches": [
+            "#ffffff",
+            "#eaeaea"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "king-68",
+      "model": "KING 68",
+      "aliases": [
+        "KING 68",
+        "KING68"
+      ],
+      "goods_id": "84",
+      "category_id": 24,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=84",
+      "identity_signature": null,
+      "battery_support": "pending",
+      "photos": [
+        {
+          "sku": 42,
+          "path": "assets/aula-catalog/84-42.png",
+          "display_crop": [
+            133,
+            176,
+            706,
+            380
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/LSD1770275218lcRvyO1.png",
+          "sha256": "7d33ce60502baded775f8a2d9c6dfa1b638f064c3ffa531f4dece804a75aa57f",
+          "swatches": [
+            "#b6d3ea",
+            "#b6d3ea"
+          ]
+        },
+        {
+          "sku": 43,
+          "path": "assets/aula-catalog/84-43.png",
+          "display_crop": [
+            136,
+            178,
+            703,
+            380
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/gLP1770275137kIWnDX1.png",
+          "sha256": "60d58fb002a311954cc2c5adfe426cb9bf91dfb4929838e441ad52fde619410e",
+          "swatches": [
+            "#ffffff",
+            "#d5d5d5"
+          ]
+        },
+        {
+          "sku": 44,
+          "path": "assets/aula-catalog/84-44.png",
+          "display_crop": [
+            138,
+            178,
+            705,
+            380
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/juJ1770275100bZhpIO1.png",
+          "sha256": "c04a71f648d0716c6c1cee60c8124a381597efab1c6d7a95d2d5b00eeeb1caef",
+          "swatches": [
+            "#A3A3A3",
+            "#000000"
+          ]
+        },
+        {
+          "sku": 45,
+          "path": "assets/aula-catalog/84-45.png",
+          "display_crop": [
+            134,
+            177,
+            706,
+            380
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/wXN1770275042OiHPYs1.png",
+          "sha256": "3d7c4fd1e9cbf2ad03ebea6bd49fa36cf56146bd39ed47481d66466f6b5ac08c",
+          "swatches": [
+            "#ffffff",
+            "#2F19F3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f87-prov2",
+      "model": "F87 ProV2",
+      "aliases": [
+        "F87 ProV2",
+        "F87 Pro V2",
+        "F87ProV2"
+      ],
+      "goods_id": "88",
+      "category_id": 26,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=88",
+      "identity_signature": null,
+      "battery_support": "sonix-v2",
+      "photos": [
+        {
+          "sku": 56,
+          "path": "assets/aula-catalog/88-56.png",
+          "display_crop": [
+            141,
+            179,
+            675,
+            382
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/nsM1770272614VHeZuI1.png",
+          "sha256": "362b4c2a381223629e09a9f0a2496d861dcd08e6f4cb756856d238de38f6bb84",
+          "swatches": [
+            "#FFBEFB",
+            "#000000"
+          ]
+        },
+        {
+          "sku": 57,
+          "path": "assets/aula-catalog/88-57.png",
+          "display_crop": [
+            139,
+            176,
+            678,
+            380
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/vik1770272496awHeMS1.png",
+          "sha256": "a22e1c6ce55cad764ead773b32a3fbdbe3871a3dd88703fc1f0129bc4312bf11",
+          "swatches": [
+            "#ffffff",
+            "#FFE283"
+          ]
+        },
+        {
+          "sku": 54,
+          "path": "assets/aula-catalog/88-54.png",
+          "display_crop": [
+            138,
+            177,
+            676,
+            381
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/DTE1770272972hoHLDa1.png",
+          "sha256": "272fa828f45bffc17994308ad400477f926b203202338ffdf06455c9f868777b",
+          "swatches": [
+            "#ffffff",
+            "#FF83FF"
+          ]
+        },
+        {
+          "sku": 55,
+          "path": "assets/aula-catalog/88-55.png",
+          "display_crop": [
+            140,
+            178,
+            679,
+            382
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/NoG1770272877enKqdA1.png",
+          "sha256": "7b8cc4b1408f2c8f844e9e9f42f223a27f1098ee4cf8dada47aecf02ba175666",
+          "swatches": [
+            "#c5c5c5",
+            "#000000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f99-pro",
+      "model": "F99 Pro",
+      "aliases": [
+        "F99 Pro"
+      ],
+      "goods_id": "77",
+      "category_id": 27,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=77",
+      "identity_signature": "030000000158",
+      "battery_support": "compx",
+      "photos": [
+        {
+          "sku": 181,
+          "path": "assets/aula-catalog/77-181.png",
+          "display_crop": [
+            118,
+            144,
+            702,
+            348
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260317/BHs1773729802YxCPUc.png",
+          "sha256": "b728864e1012b5dc6e3e3338f0d9c7b4fbbb3e51e6939945b60f871a3a546b68",
+          "swatches": [
+            "#ffffff",
+            "#CCDFF0"
+          ]
+        },
+        {
+          "sku": 180,
+          "path": "assets/aula-catalog/77-180.png",
+          "display_crop": [
+            119,
+            143,
+            702,
+            347
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260317/CpL1773729538gqNphk.png",
+          "sha256": "f2716147f2cda37a02310531f9d6f789695cc2fe9148eeb1dc7b906bdfbfaaf5",
+          "swatches": [
+            "#ffffff",
+            "#ADACAE"
+          ]
+        },
+        {
+          "sku": 185,
+          "path": "assets/aula-catalog/77-185.png",
+          "display_crop": [
+            118,
+            144,
+            702,
+            347
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260317/tMX1773734383sdRCIm.png",
+          "sha256": "92ea96369f862b6ae92f354e37810daf022912caaa4b6d25327892e3b2b45963",
+          "swatches": [
+            "#ffffff",
+            "#70B9F5"
+          ]
+        },
+        {
+          "sku": 183,
+          "path": "assets/aula-catalog/77-183.png",
+          "display_crop": [
+            118,
+            144,
+            702,
+            347
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260317/Nga1773733992oLsENj.png",
+          "sha256": "bf34c11a7c81c9ae96ccf462a23cf5ada84700d6e92136c132eef961e7ba24d1",
+          "swatches": [
+            "#B0B0B0",
+            "#2C2C2C"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f108",
+      "model": "F108",
+      "aliases": [
+        "F108"
+      ],
+      "goods_id": "76",
+      "category_id": 41,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=76",
+      "identity_signature": null,
+      "battery_support": "pending",
+      "photos": [
+        {
+          "sku": 58,
+          "path": "assets/aula-catalog/76-58.png",
+          "display_crop": [
+            92,
+            144,
+            728,
+            346
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260312/LYh1773286367zxYUvQ.png",
+          "sha256": "825cebb778b982a4eb03657d5037e67d08f7f6f4de856427a4b85cc1878c751f",
+          "swatches": [
+            "#ffffff",
+            "#688DE2"
+          ]
+        },
+        {
+          "sku": 137,
+          "path": "assets/aula-catalog/76-137.png",
+          "display_crop": [
+            91,
+            144,
+            729,
+            347
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260312/FJh1773304358RnorAy.png",
+          "sha256": "5a7d0cab579f33f0c24acfe13b62cc53d367e86136052ae9035f285dafa1ddf7",
+          "swatches": [
+            "#BCBDBE",
+            "#303030"
+          ]
+        },
+        {
+          "sku": 61,
+          "path": "assets/aula-catalog/76-61.png",
+          "display_crop": [
+            92,
+            144,
+            728,
+            346
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260312/Qzx1773286871XHysST.png",
+          "sha256": "f319fafff9d50fda0ce0cb7f14e6037d468f2836d38803d8f8161d4bf15ca861",
+          "swatches": [
+            "#ffffff",
+            "#A100FF"
+          ]
+        },
+        {
+          "sku": 59,
+          "path": "assets/aula-catalog/76-59.png",
+          "display_crop": [
+            90,
+            143,
+            729,
+            346
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260312/dzj1773286657dMPtkH.png",
+          "sha256": "40e3de1aa52b32b3f6cf70b361fc7f8e2a79230c152ee296d58c443eaee7fa39",
+          "swatches": [
+            "#F60083",
+            "#000000"
+          ]
+        },
+        {
+          "sku": 60,
+          "path": "assets/aula-catalog/76-60.png",
+          "display_crop": [
+            91,
+            143,
+            729,
+            346
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260313/xsX1773367154OCZWHq.png",
+          "sha256": "8214d8da445ede4a0e926487f617503c26855e81abc490af309a6fc1ef47f53a",
+          "swatches": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nova-75",
+      "model": "NOVA-75",
+      "aliases": [
+        "NOVA-75",
+        "NOVA75",
+        "NOVA 75"
+      ],
+      "goods_id": "80",
+      "category_id": 25,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=80",
+      "identity_signature": null,
+      "battery_support": "pending",
+      "photos": [
+        {
+          "sku": 50,
+          "path": "assets/aula-catalog/80-50.png",
+          "display_crop": [
+            350,
+            285,
+            1287,
+            695
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/jwm1786603195TxBnCq.png",
+          "sha256": "dbed76e8486128ef0cf792e0ea0150815a7b5c91226f2289be6f40422dc25bf4",
+          "swatches": [
+            "#2151FF",
+            "#000000"
+          ]
+        },
+        {
+          "sku": 52,
+          "path": "assets/aula-catalog/80-52.png",
+          "display_crop": [
+            352,
+            286,
+            1289,
+            696
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/aqU1786603182derjuW.png",
+          "sha256": "6d8094b3e1372cda43c27fe84b81de70307b74ed96a7426738850ea344bf4e5f",
+          "swatches": [
+            "#ffffff",
+            "#FF83FF"
+          ]
+        },
+        {
+          "sku": 53,
+          "path": "assets/aula-catalog/80-53.png",
+          "display_crop": [
+            351,
+            285,
+            1289,
+            695
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/dpF1786603167LnocaP.png",
+          "sha256": "1a2e062396741eca9033ab407a0951a8b3c4b871795c8ab3d4fbb3f6ba21905d",
+          "swatches": [
+            "#ffffff",
+            "#D5D5D5"
+          ]
+        },
+        {
+          "sku": 51,
+          "path": "assets/aula-catalog/80-51.png",
+          "display_crop": [
+            352,
+            283,
+            1289,
+            693
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/qMH1786603154nZhIgw.png",
+          "sha256": "52213c8b9f6af37bb686e460368c57a9db2ca0b4791798f57b10ed25f5843870",
+          "swatches": [
+            "#ffffff",
+            "#BF0000"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f75",
+      "model": "F75",
+      "aliases": [
+        "F75"
+      ],
+      "goods_id": "81",
+      "category_id": 25,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=81",
+      "identity_signature": "0300000000cd",
+      "battery_support": "compx",
+      "photos": [
+        {
+          "sku": 49,
+          "path": "assets/aula-catalog/81-49.png",
+          "display_crop": [
+            177,
+            170,
+            645,
+            381
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/SsT1770275950Rhrdjq1.png",
+          "sha256": "f767bb70aec8d8da083e8db27a5194b4c02f03350abc4088cf824ee7fe9ce428",
+          "swatches": [
+            "#ffffff",
+            "#527d3d"
+          ]
+        },
+        {
+          "sku": 47,
+          "path": "assets/aula-catalog/81-47.png",
+          "display_crop": [
+            177,
+            171,
+            645,
+            382
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/rJo1770276053hdRWok1.png",
+          "sha256": "33c6f0968756e7da7fca38f44f7eebddeab18af2ca3d4b8507af3b822a86ca64",
+          "swatches": [
+            "#ffffff",
+            "#ADE4FF"
+          ]
+        },
+        {
+          "sku": 48,
+          "path": "assets/aula-catalog/81-48.png",
+          "display_crop": [
+            177,
+            172,
+            642,
+            381
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/nPb1770276002ohtrwk1.png",
+          "sha256": "e5010ca96cd85a79e36e498aa295c2dd44c197bca06be7740e78feda0b91b261",
+          "swatches": [
+            "#ffffff",
+            "#7FC2FF"
+          ]
+        },
+        {
+          "sku": 46,
+          "path": "assets/aula-catalog/81-46.png",
+          "display_crop": [
+            177,
+            172,
+            642,
+            381
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260205/ZcG1770276112sVUKEf1.png",
+          "sha256": "fe3e6aa3d41dc14c69a8a314c652980561f31b5402b1fd37b2a6491da30fdc70",
+          "swatches": [
+            "#ea6eac",
+            "#ea6eac"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f87pro",
+      "model": "F87Pro",
+      "aliases": [
+        "F87Pro",
+        "F87 Pro",
+        "F87PRO"
+      ],
+      "goods_id": "96",
+      "category_id": 26,
+      "product_url": "https://www.aulacn.com/index/index/product?goods_id=96",
+      "identity_signature": "03000000010b",
+      "battery_support": "compx",
+      "photos": [
+        {
+          "sku": 191,
+          "path": "assets/aula-catalog/96-191.png",
+          "display_crop": [
+            148,
+            143,
+            673,
+            348
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260317/jkn1773738907uqLoAY.png",
+          "sha256": "203b1413cb6b2cda3f6eba58649cba6a6d6ca21b183bc180624556a05774613d",
+          "swatches": [
+            "#ffffff",
+            "#6B6D71"
+          ]
+        },
+        {
+          "sku": 193,
+          "path": "assets/aula-catalog/96-193.png",
+          "display_crop": [
+            365,
+            333,
+            1535,
+            798
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260813/ZPQ1786590559axINzw.png",
+          "sha256": "720e4bc9c4ce010715e752a86ebc876ba7e8f1dfc4f5c72c054d57fdea3ae254",
+          "swatches": [
+            "#ffffff",
+            "#C4D9E6"
+          ]
+        },
+        {
+          "sku": 194,
+          "path": "assets/aula-catalog/96-194.png",
+          "display_crop": [
+            146,
+            144,
+            676,
+            347
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260318/wpB1773800045CGEhWy.png",
+          "sha256": "5ac1a045df9b9d44cd1d11798acb461fc9fcedc24307d6c880c761b5515a2692",
+          "swatches": [
+            "#90908A",
+            "#2F2E32"
+          ]
+        },
+        {
+          "sku": 201,
+          "path": "assets/aula-catalog/96-201.png",
+          "display_crop": [
+            146,
+            144,
+            674,
+            346
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260318/vYb1773805715xFPeCq.png",
+          "sha256": "ae4670d4981efaf2a90e386a2871b2bac044e6975954045958e14a88bf40e658",
+          "swatches": [
+            "#E192A1",
+            "#403D46"
+          ]
+        },
+        {
+          "sku": 204,
+          "path": "assets/aula-catalog/96-204.png",
+          "display_crop": [
+            148,
+            144,
+            672,
+            348
+          ],
+          "url": "https://cdn2.aulacn.com/storage/20260318/zls1773813109ijxIuN.png",
+          "sha256": "adf2eae1022c9aedf48c3713f3e654f7fe7338e5153ba7f29117d9b0582604f3",
+          "swatches": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    }
+  ],
+  "notice": "图片为官网示意图，USB 通常不报告配色。品牌和产品图片版权归相应权利人所有。协议支持按实际硬件版本判定。"
+}

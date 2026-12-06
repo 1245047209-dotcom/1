@@ -5,10 +5,13 @@
   #error DistDir is required
 #endif
 #ifndef ReleaseTag
-  #define ReleaseTag "v74.6"
+  #define ReleaseTag "v74.7"
 #endif
 #ifndef AppVersion
-  #define AppVersion "74.6.0"
+  #define AppVersion "74.7.0"
+#endif
+#ifndef BootstrapperPath
+  #error BootstrapperPath is required
 #endif
 
 [Setup]
@@ -48,6 +51,8 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: 
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*,*.pyc,*.pyo,*.lock,added_devices.json,tray_config.json,update_state.json,battery_activity.json,battery_usage.json,low_battery_alert.json,tray_pid.txt,open-update.request"
 ; The new standalone helper also closes older Python/WebView installations.
 Source: "{#PayloadDir}\installer_helper.py"; Flags: dontcopy
+; This small, Microsoft-signed bootstrapper downloads the shared runtime only if absent.
+Source: "{#BootstrapperPath}"; DestName: "MicrosoftEdgeWebview2Setup.exe"; Flags: dontcopy
 
 [Icons]
 Name: "{group}\Nexus 外设电量中心"; Filename: "{app}\runtime\pythonw.exe"; Parameters: """{app}\my_devices.pyw"""; WorkingDir: "{app}"; IconFilename: "{app}\assets\nexus.ico"
@@ -66,13 +71,17 @@ Filename: "{app}\runtime\pythonw.exe"; Parameters: """{app}\tray_app.py"""; Work
 Filename: "{app}\runtime\python.exe"; Parameters: "-B ""{app}\installer_helper.py"" --base-dir ""{app}"" --uninstall"; WorkingDir: "{app}"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "NexusFullShutdown"
 
 [Code]
+#include "WebViewPrerequisite.iss"
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   GoPath, PythonPath, HelperPath: String;
   VersionBefore: AnsiString;
   ExitCode: Integer;
 begin
-  Result := '';
+  Result := EnsureEvergreenWebView2;
+  if Result <> '' then
+    Exit;
   PythonPath := ExpandConstant('{app}\runtime\python.exe');
   if FileExists(PythonPath) then
   begin
@@ -106,7 +115,7 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
-  PythonPath, WebViewPath: String;
+  PythonPath, CleanupError: String;
   ExitCode: Integer;
 begin
   if CurStep <> ssPostInstall then
@@ -114,8 +123,7 @@ begin
   PythonPath := ExpandConstant('{app}\runtime\python.exe');
   if (not Exec(PythonPath, '-B "' + ExpandConstant('{app}\migrate_install.py') + '"', ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ExitCode)) or (ExitCode <> 0) then
     RaiseException('Nexus 无法更新原有快捷方式，请重新运行安装包。');
-  WebViewPath := ExpandConstant('{app}\runtime\WebView2');
-  if DirExists(WebViewPath) then
-    if (not Exec(ExpandConstant('{sys}\icacls.exe'), '"' + WebViewPath + '" /grant "*S-1-15-2-2:(OI)(CI)(RX)" "*S-1-15-2-1:(OI)(CI)(RX)" /T /C /Q', '', SW_HIDE, ewWaitUntilTerminated, ExitCode)) or (ExitCode <> 0) then
-      RaiseException('Nexus 无法设置内置 WebView2 运行环境的读取权限，请重新运行安装包。');
+  CleanupError := CleanupLegacyWebView2;
+  if CleanupError <> '' then
+    RaiseException(CleanupError);
 end;

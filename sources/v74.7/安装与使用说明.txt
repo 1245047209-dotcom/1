@@ -1,0 +1,19 @@
+Nexus 外设电量中心 v74.7 源码
+
+本目录提供源码。完整安装包 Nexus-v74.7-Windows-x64-Setup.exe 可从以下地址下载：
+https://github.com/1245047209-dotcom/1/releases/tag/v74.7
+安装包内置 Python、Go 后端和完整应用界面，优先使用系统已有的 WebView2；缺失时安装器会联网补装。安装版的软件内更新会下载并校验完整安装包，覆盖安装保留设备、设置和用电记录。
+
+运行环境：Windows 10/11 x64，Python 3.12 x64（含 Tcl/Tk），Go 1.22 或更新版本。
+在源码目录运行以下命令构建后端和 WPF 界面：
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build_go_backend.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\native\Build-Frontend.ps1
+
+构建后双击 launch_source.bat，或运行 py -3.12 my_devices.py。
+托盘程序可运行 py -3.12 tray_app.py。
+
+React / WebView2 前端需要 Node.js；在 web_frontend 目录运行 npm ci 和 npm run build，返回源码目录后运行：
+powershell -NoProfile -ExecutionPolicy Bypass -File .\native\Build-WebView.ps1
+WebView2 DLL 构建依赖保留在 native 目录。
+
+首次运行可通过“搜索设备”添加外设。完整构建步骤见 README.md。

@@ -10,6 +10,7 @@ import time
 
 base = Path(sys.argv[1]).resolve()
 assert Path(sys.base_prefix).resolve() == base/'runtime', sys.base_prefix
+assert not (base/'runtime/WebView2').exists(), 'Smoke test must use the system WebView2 runtime'
 sys.path.insert(0,str(base))
 import tkinter
 import ssl
@@ -43,7 +44,7 @@ try:
     assert ready, 'React/WebView did not become ready; exit='+str(process.poll())
     process.stdin.write('{"type":"close"}\n');process.stdin.flush()
     assert process.wait(timeout=12)==0
-    print('Bundled Python/Tk, Go RPC and fixed WebView2 loaded React; Windows-only PATH succeeded')
+    print('Bundled Python/Tk, Go RPC and system Evergreen WebView2 loaded React; Windows-only PATH succeeded')
 finally:
     if process.poll() is None: process.kill();process.wait(timeout=5)
     errors=process.stderr.read()

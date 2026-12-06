@@ -1,0 +1,4 @@
+Logitech G PRO Wireless product image, used locally for device identification.
+Product: https://www.logitechg.com/en-us/shop/p/pro-wireless-mouse
+Image: https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-wireless-gaming-mouse/pro-wireless-carbon-gallery-1.png
+Downloaded 2026-11-14. Image and trademarks belong to Logitech.

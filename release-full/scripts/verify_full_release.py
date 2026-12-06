@@ -40,7 +40,8 @@ if mode == 'seed':
         winreg.SetValueEx(handle,startup.name,0,winreg.REG_BINARY,disabled)
     expected.write_text(json.dumps({name:hashlib.sha256((base/name).read_bytes()).hexdigest() for name in states}), encoding='utf-8')
 elif mode == 'verify':
-    assert (base/'VERSION').read_text(encoding='utf-8-sig').strip() == 'v74.6'
+    assert (base/'VERSION').read_text(encoding='utf-8-sig').strip() == 'v74.7'
+    assert not (base/'runtime/WebView2').exists(), 'Old private browser runtime was not removed'
     for name, digest in json.loads(expected.read_text()).items():
         assert hashlib.sha256((base/name).read_bytes()).hexdigest() == digest, 'User data overwritten: '+name
     manifest = json.loads((base/'INSTALL_MANIFEST.json').read_text(encoding='utf-8'))
@@ -51,6 +52,7 @@ elif mode == 'verify':
     assert str(base/'tray_app.py') in link['arguments'], link
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER,key) as handle:
         assert winreg.QueryValueEx(handle,startup.name)[0] == disabled, 'Disabled startup was re-enabled'
-    print('Verified all installed file hashes, six user data files and disabled startup migration')
+    assert not any(name.startswith('runtime/WebView2/') for name in manifest['files']), 'Private browser unexpectedly bundled'
+    print('Verified all installed file hashes, private browser cleanup, six user data files and disabled startup migration')
 else:
     raise SystemExit('Unknown fixture mode')
