@@ -2,7 +2,9 @@
 
 ## v74.6 源码快照
 
-本目录上传的是提供的本地源码快照，版本号从原有 v74.0 同步为 v74.6，包含 Python 应用、Go 后端、WPF 界面及新增的 React / WebView2 前端源码。仓库原有 `app/` 中的正式版源码保持独立；本次上传不包含 v74.6 安装包。
+本目录是 v74.6 的完整源码，包含 Python 应用、Go 后端、WPF 界面及新增的 React / WebView2 前端。完整安装包在 [GitHub Releases](https://github.com/1245047209-dotcom/1/releases/tag/v74.6) 提供，文件名为 `Nexus-v74.6-Windows-x64-Setup.exe`，内置全部应用运行环境。
+
+安装版可在软件内检查更新，下载完整安装包并校验 SHA-256 后覆盖安装。设备列表、设置、用电记录和开机启动的启用或禁用状态均予以保留。仓库根目录的 `release-full/` 保存完整安装包构建和升级验证脚本。
 
 依赖锁文件和图像资源已保留，设备数据、个人设置、缓存及生成的 EXE 已排除。`SOURCE_MANIFEST.json` 记录本目录各文件的 SHA-256，清单不包含自身。
 
@@ -48,6 +50,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\native\Build-WebView.ps1
 ```
 
 源码保留 `native/` 下的 WebView2 DLL 构建依赖；不提交 `node_modules/`、前端 `dist/`、编译生成的 EXE、本机设置或设备历史。
+
+源码自行运行时需要安装系统 WebView2 Runtime；正式安装包自带 Microsoft 固定版 WebView2 Runtime 158.0.4370.61 x64。构建安装包时会从微软下载并校验运行时，用户安装软件时无需再下载运行库。
 
 ## v74.0
 

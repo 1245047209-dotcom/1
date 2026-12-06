@@ -1,0 +1,17 @@
+{
+  "tag": "v74.6",
+  "installer": "Nexus-v74.6-Windows-x64-Setup.exe",
+  "compiler": {
+    "url": "https://github.com/jrsoftware/issrc/releases/download/is-6_4_3/innosetup-6.4.3.exe",
+    "sha256": "f3c42116542c4cc57263c5ba6c4feabfc49fe771f2f98a79d2f7628b8762723b"
+  },
+  "webview2": {
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fb04cb1e-4719-4b6d-adbd-c0733f160944/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.61.x64.cab",
+    "sha256": "46f5d06fa2d0709513f0e92df5ece1d95acd22b2748bb17385bd35e8b0514567",
+    "version": "158.0.4370.61"
+  },
+  "baselines": [
+    {"tag":"v73.9","url":"https://github.com/1245047209-dotcom/1/releases/download/v73.9/Nexus-v73.9-Windows-x64-Setup.exe","sha256":"2094b713cfad38c20ab89a4ff07c71cc632b354b2a9bb4ea4038f97984b89e63"},
+    {"tag":"v74.5","url":"https://github.com/1245047209-dotcom/1/releases/download/v74.5/Nexus-v74.5-Windows-x64-Offline.exe","sha256":"74009f8a345d98bc33cf617d8390430f80fe71bac2444a01373f9dca37cba84d"}
+  ]
+}

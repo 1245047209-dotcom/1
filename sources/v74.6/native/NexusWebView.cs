@@ -293,7 +293,21 @@ internal sealed class NexusWebViewForm : Form
             string userData = Path.Combine(localAppData, "NexusBatteryCenter", "WebView2");
             Directory.CreateDirectory(userData);
 
-            CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, userData);
+            // A complete offline installation carries its own Fixed Version runtime.
+            // Source/development builds can continue using the system Evergreen runtime.
+            string fixedRuntime = Path.Combine(appRoot, "runtime", "WebView2");
+            bool hasFixedRuntime = File.Exists(Path.Combine(fixedRuntime, "msedgewebview2.exe"));
+            CoreWebView2Environment env = null;
+            try
+            {
+                env = await CoreWebView2Environment.CreateAsync(hasFixedRuntime ? fixedRuntime : null, userData);
+            }
+            catch (Exception fixedRuntimeError)
+            {
+                if (!hasFixedRuntime) throw;
+                try { Console.Error.WriteLine("[NexusWebView] Fixed runtime unavailable, using system runtime: " + fixedRuntimeError.Message); } catch { }
+            }
+            if (env == null) env = await CoreWebView2Environment.CreateAsync(null, userData);
             if (IsDisposed || Disposing) return;
             if (!IsHandleCreated) CreateHandle();
             if (!webView.IsHandleCreated) webView.CreateControl();
@@ -359,6 +373,7 @@ internal sealed class NexusWebViewForm : Form
         {
             webReady = true;
             FlushPendingToWeb();
+            WriteLine("{\"action\":\"webReady\"}");
             return;
         }
         if (action == "windowDrag")

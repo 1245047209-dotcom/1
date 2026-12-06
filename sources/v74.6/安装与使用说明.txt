@@ -1,6 +1,8 @@
 Nexus 外设电量中心 v74.6 源码
 
-本目录为源码快照，不包含 v74.6 安装包和编译后的 EXE。
+本目录提供源码。完整安装包 Nexus-v74.6-Windows-x64-Setup.exe 可从以下地址下载：
+https://github.com/1245047209-dotcom/1/releases/tag/v74.6
+安装包内置 Python、Go 后端、原生界面和 WebView2 运行环境。安装版的软件内更新会下载并校验完整安装包，覆盖安装保留设备、设置和用电记录。
 
 运行环境：Windows 10/11 x64，Python 3.12 x64（含 Tcl/Tk），Go 1.22 或更新版本。
 在源码目录运行以下命令构建后端和 WPF 界面：

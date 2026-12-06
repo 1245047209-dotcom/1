@@ -207,7 +207,7 @@ def _startup_approved() -> Optional[bool]:
                 except OSError:
                     continue
                 if isinstance(data, (bytes, bytearray)) and data:
-                    return data[0] != 0x03          # 0x03 = 已禁用
+                    return data[0] not in (0x03, 0x07)  # Windows uses both disabled states.
     except OSError:
         pass
     return None

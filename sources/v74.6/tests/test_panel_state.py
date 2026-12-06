@@ -11,6 +11,17 @@ from uuid import uuid4
 
 @skipUnless(sys.platform == "win32", "Nexus panel state uses Windows APIs")
 class PanelStateTests(TestCase):
+    def test_windows_startup_approval_retains_both_disabled_states(self):
+        import tray_common as tc
+        import winreg
+
+        for state, enabled in ((2, True), (3, False), (6, True), (7, False)):
+            with self.subTest(state=state):
+                with (patch("winreg.OpenKey"),
+                      patch("winreg.QueryValueEx", return_value=(bytes([state]) + bytes(11), winreg.REG_BINARY)),
+                      patch.object(tc, "startup_lnk", return_value="C:/fixtures/电量托盘.lnk")):
+                    self.assertIs(tc._startup_approved(), enabled)
+
     def test_starts_native_process_before_initializing_tcl_or_loading_panel(self):
         import panel_startup as startup
 

@@ -28,6 +28,29 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(selected, device_id)
         self.assertEqual(devices[0].model, "PRO WIRELESS")
 
+    def test_go_release_devices_survive_loading_and_saving(self):
+        row = {
+            "id": "go-device", "instance_id": "USB\\VID_046D&PID_C539\\fixture",
+            "model": "PRO WIRELESS", "manufacturer": "Logitech", "hardware_id": "046D:C539",
+            "category": "鼠标", "wireless": True, "transport": "usb", "product_variant": 0,
+            "address": "", "description": "Go release fixture", "product_image": "assets/mouse.png",
+            "battery_supported": True,
+        }
+        data = {"version": 1, "selected": "go-device", "view": "all", "default_visible": False,
+                "ignored_instances": [], "device_order": ["go-device"], "devices": [row]}
+        self.path.write_text(json.dumps(data), encoding="utf-8")
+
+        devices, selected = self.store.load()
+
+        self.assertEqual(selected, "go-device")
+        self.assertTrue(devices[0].battery_supported)
+        self.assertEqual(devices[0].product_image, row["product_image"])
+        self.store.reorder(["go-device"])
+        saved = json.loads(self.path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["devices"], [row])
+        self.assertEqual(saved["selected"], "go-device")
+        self.assertFalse(saved["default_visible"])
+
     def test_duplicate_add_selects_existing_without_duplicating(self):
         device_id, _ = self.store.add(receiver())
         same = receiver()

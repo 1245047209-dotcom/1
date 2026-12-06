@@ -29,6 +29,11 @@ class SavedDevice:
     wireless: bool = True
     transport: str = "usb"
     product_variant: int = 0
+    # Retain the metadata written by the Go-based v74.1-v74.5 releases.
+    address: str = ""
+    description: str = ""
+    product_image: str = ""
+    battery_supported: bool = False
 
     @property
     def label(self):
