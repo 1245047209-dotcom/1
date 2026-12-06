@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+runtime/
+*.log
+*.tmp
+/added_devices.json
+/added_devices.lock
+/tray_config.json
+/tray_config.lock
+/update_state.json
+/update_state.lock
+/open-update.request
+/tray_pid.txt
+/battery_*.json
+/low_battery_alert.json
+/low_battery_alert.lock
+/native/NexusNative.exe
+/native/NexusBackend.exe
+/native/NexusBackend-*.tmp.exe
+
+# Local dependencies, generated frontend files and application state
+node_modules/
+/web_frontend/dist/
+*.lock
+*.tmp.*
+/battery_*.json
+/native/NexusWebView.exe

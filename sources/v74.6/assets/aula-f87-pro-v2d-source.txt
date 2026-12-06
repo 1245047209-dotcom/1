@@ -1,0 +1,5 @@
+AULA F87 Pro V2D product image supplied by the user.
+Original filename: huaban-7325182064.png
+SHA-256: a22e1c6ce55cad764ead773b32a3fbdbe3871a3dd88703fc1f0129bc4312bf11
+Original size: 820 x 490, transparent PNG.
+The original file is retained unchanged. The UI displays the bounds (137,174)-(680,382), with a small transparent padding.
