@@ -1,0 +1,2 @@
+# Preserve the exact bytes covered by SOURCE_MANIFEST.json on every platform.
+sources/v74.6/** -text

@@ -23,6 +23,9 @@ function RunSetup([string]$exe, [string[]]$arguments) {
     if ($p.ExitCode -ne 0) { throw "Setup failed $($p.ExitCode): $exe" }
 }
 
+# Validate and archive exact source bytes before doing expensive compilation.
+RunChecked python @((Join-Path $PSScriptRoot 'prepare_payload.py'),$source,'--source-zip',$dist)
+
 Push-Location $source
 try {
     RunChecked python @('-B','-m','unittest','discover','-s','tests')
@@ -69,7 +72,6 @@ FetchVerified $meta.compiler $compilerSetup
 $compiler = Join-Path $build 'compiler'
 RunSetup $compilerSetup @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-','/CURRENTUSER','/NOICONS','/TASKS=""',('/DIR="'+$compiler+'"'))
 RunChecked (Join-Path $compiler 'ISCC.exe') @(('/DPayloadDir='+$payload),('/DDistDir='+$dist),'/DReleaseTag=v74.6','/DAppVersion=74.6.0',(Join-Path $PSScriptRoot 'Nexus-full.iss'))
-RunChecked python @((Join-Path $PSScriptRoot 'prepare_payload.py'),$source,'--source-zip',$dist)
 $installer = Join-Path $dist $meta.installer
 if ((Get-Item $installer).Length -gt 536870912) { throw 'Installer exceeds updater limit' }
 $hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
